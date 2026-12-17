@@ -14,7 +14,7 @@ This page is for maintainers. A release is made by pushing a tag. GitHub Actions
    grep -rl 'Mark-Rayhshtat/sluice' --exclude-dir=.git . | xargs sed -i 's#Mark-Rayhshtat/sluice#myorg/sluice#g'
    ```
 
-   The places that use it: `README.md`, `install.sh` (`REPO`), and the signature identity in the verification command.
+   The places that use it: `README.md`, `install.sh` (`REPO`), and the signature identity in the verification command
 3. Check that no local or private file is about to be published:
 
    ```bash
