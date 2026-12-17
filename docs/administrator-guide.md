@@ -26,7 +26,7 @@ The image build happens in AWS from a Dockerfile and Go sources, so you need nei
 ### 1. Prepare `sluice.yaml`
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/sluice/main/cli/sluice.example.yaml -o sluice.yaml
+curl -fsSL https://raw.githubusercontent.com/Mark-Rayhshtat/sluice/main/cli/sluice.example.yaml -o sluice.yaml
 ```
 
 The release archives also contain it as `sluice.example.yaml`. Set at least `init.network` (a VPC and its private subnets) and the `allow:` list. Choose subnets that can route to the destinations. Two subnets in different availability zones give the connector redundancy.

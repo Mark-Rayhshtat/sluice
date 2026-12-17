@@ -33,7 +33,7 @@ FROM public.ecr.aws/lambda/microvms:al2023-minimal AS runtime
 LABEL org.opencontainers.image.title="sluice-agent" \
       org.opencontainers.image.description="Sluice agent for Lambda MicroVMs" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.source="https://github.com/OWNER/sluice"
+      org.opencontainers.image.source="https://github.com/Mark-Rayhshtat/sluice"
 
 WORKDIR /app
 
