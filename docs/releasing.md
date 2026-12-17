@@ -5,13 +5,13 @@ This page is for maintainers. A release is made by pushing a tag. GitHub Actions
 ## One-time setup of the public repository
 
 1. Create the public repository in your GitHub organization (the free plan is enough).
-2. Replace the placeholder `OWNER/sluice` with the real name everywhere:
+2. Replace the placeholder `Mark-Rayhshtat/sluice` with the real name everywhere:
 
    ```bash
    # macOS
-   grep -rl 'OWNER/sluice' --exclude-dir=.git . | xargs sed -i '' 's#OWNER/sluice#myorg/sluice#g'
+   grep -rl 'Mark-Rayhshtat/sluice' --exclude-dir=.git . | xargs sed -i '' 's#Mark-Rayhshtat/sluice#myorg/sluice#g'
    # Linux
-   grep -rl 'OWNER/sluice' --exclude-dir=.git . | xargs sed -i 's#OWNER/sluice#myorg/sluice#g'
+   grep -rl 'Mark-Rayhshtat/sluice' --exclude-dir=.git . | xargs sed -i 's#Mark-Rayhshtat/sluice#myorg/sluice#g'
    ```
 
    The places that use it: `README.md`, `install.sh` (`REPO`), and the signature identity in the verification command.
@@ -25,7 +25,7 @@ This page is for maintainers. A release is made by pushing a tag. GitHub Actions
 4. Commit, add the remote and push `main`:
 
    ```bash
-   git remote add origin https://github.com/myorg/sluice.git
+   git remote add origin https://github.com/Mark-Rayhshtat/sluice.git
    git add . && git commit -m "Initial commit"
    git push -u origin main
    ```
