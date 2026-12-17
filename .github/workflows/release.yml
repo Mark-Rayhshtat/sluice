@@ -20,7 +20,8 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: cli/go.mod
+          go-version: "1.26"
+          check-latest: true
           cache-dependency-path: |
             cli/go.sum
             agent/go.sum
@@ -41,9 +42,9 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     permissions:
-      contents: write       # create the release and upload assets
-      id-token: write       # keyless cosign signature and provenance (OIDC)
-      attestations: write   # store the provenance attestation
+      contents: write # create the release and upload assets
+      id-token: write # keyless cosign signature and provenance (OIDC)
+      attestations: write # store the provenance attestation
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,7 +53,8 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: cli/go.mod
+          go-version: "1.26"
+          check-latest: true
           cache-dependency-path: cli/go.sum
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
