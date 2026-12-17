@@ -2,40 +2,6 @@
 
 This page is for maintainers. A release is made by pushing a tag. GitHub Actions does the rest.
 
-## One-time setup of the public repository
-
-1. Create the public repository in your GitHub organization (the free plan is enough).
-2. Replace the placeholder `Mark-Rayhshtat/sluice` with the real name everywhere:
-
-   ```bash
-   # macOS
-   grep -rl 'Mark-Rayhshtat/sluice' --exclude-dir=.git . | xargs sed -i '' 's#Mark-Rayhshtat/sluice#myorg/sluice#g'
-   # Linux
-   grep -rl 'Mark-Rayhshtat/sluice' --exclude-dir=.git . | xargs sed -i 's#Mark-Rayhshtat/sluice#myorg/sluice#g'
-   ```
-
-   The places that use it: `README.md`, `install.sh` (`REPO`), and the signature identity in the verification command
-3. Check that no local or private file is about to be published:
-
-   ```bash
-   git add -n .          # the list of files that would be committed
-   git status --ignored  # sluice.yaml and the built binary must show as ignored
-   ```
-
-4. Commit, add the remote and push `main`:
-
-   ```bash
-   git remote add origin https://github.com/Mark-Rayhshtat/sluice.git
-   git add . && git commit -m "Initial commit"
-   git push -u origin main
-   ```
-
-5. In the repository settings:
-   - enable **GitHub Actions**;
-   - protect `main` (require pull requests and the `CI` checks);
-   - enable **Private vulnerability reporting** (Security tab), which `SECURITY.md` relies on;
-   - enable **Dependabot alerts** and **security updates**.
-
 ## Make a release
 
 1. Make sure `main` is green in CI.

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install the sluice CLI from a GitHub release (macOS or Linux, amd64 or arm64).
 #
-#   curl -fsSL https://raw.githubusercontent.com/OWNER/sluice/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Mark-Rayhshtat/sluice/main/install.sh | sh
 #
 # The script downloads the release archive and checksums.txt, checks the
 # SHA-256 of the archive, and installs the binary. It does not use sudo.
@@ -10,13 +10,13 @@
 #   SLUICE_VERSION      release tag to install, e.g. v0.1.0 (default: latest)
 #   SLUICE_INSTALL_DIR  target directory (default: /usr/local/bin if writable,
 #                       otherwise ~/.local/bin)
-#   SLUICE_REPO         GitHub repository (default: OWNER/sluice)
+#   SLUICE_REPO         GitHub repository (default: Mark-Rayhshtat/sluice)
 #   SLUICE_BASE_URL     release base URL, for testing (default:
 #                       https://github.com/$SLUICE_REPO/releases)
 #   SLUICE_DRY_RUN=1    print what would be installed and stop
 set -eu
 
-REPO="${SLUICE_REPO:-OWNER/sluice}"
+REPO="${SLUICE_REPO:-Mark-Rayhshtat/sluice}"
 BASE="${SLUICE_BASE_URL:-https://github.com/$REPO/releases}"
 
 say() { printf '%s\n' "$*"; }

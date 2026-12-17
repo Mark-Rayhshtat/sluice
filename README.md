@@ -1,6 +1,6 @@
 # Sluice
 
-[![CI](https://github.com/OWNER/sluice/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/sluice/actions/workflows/ci.yml)
+[![CI](https://github.com/Mark-Rayhshtat/sluice/actions/workflows/ci.yml/badge.svg)](https://github.com/Mark-Rayhshtat/sluice/actions/workflows/ci.yml)
 
 Sluice gives your laptop **short-lived, allow-listed access to private endpoints in an AWS VPC**: a private EKS API server, an RDS database, anything your VPC can reach. You do not need a bastion host, a VPN or SSH.
 
@@ -36,19 +36,19 @@ Windows is not supported.
 **Quick install** (macOS and Linux). The script checks the SHA-256 of the download and does not use `sudo`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/sluice/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Mark-Rayhshtat/sluice/main/install.sh | sh
 sluice version
 ```
 
 It installs to `/usr/local/bin` if you can write there, otherwise to `~/.local/bin`. Set `SLUICE_VERSION=v0.1.0` to pin a version or `SLUICE_INSTALL_DIR` to choose the folder. Read the script first if you prefer: it is short.
 
-**Manual download and verification.** Every release carries `checksums.txt`, a keyless [cosign](https://github.com/sigstore/cosign) signature of it (`checksums.txt.sigstore.json`) and GitHub build provenance. Download the archive for your platform from the [releases page](https://github.com/OWNER/sluice/releases), then:
+**Manual download and verification.** Every release carries `checksums.txt`, a keyless [cosign](https://github.com/sigstore/cosign) signature of it (`checksums.txt.sigstore.json`) and GitHub build provenance. Download the archive for your platform from the [releases page](https://github.com/Mark-Rayhshtat/sluice/releases), then:
 
 ```bash
 # 1. The checksums file was signed by this repository's release workflow
 cosign verify-blob \
   --bundle checksums.txt.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/OWNER/sluice/\.github/workflows/release\.yml@refs/tags/v.*$' \
+  --certificate-identity-regexp '^https://github.com/Mark-Rayhshtat/sluice/\.github/workflows/release\.yml@refs/tags/v.*$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   checksums.txt
 
@@ -56,7 +56,7 @@ cosign verify-blob \
 grep sluice_0.1.0_darwin_arm64.tar.gz checksums.txt | shasum -a 256 -c -
 
 # 3. Optional: the archive was built by that workflow (GitHub CLI)
-gh attestation verify sluice_0.1.0_darwin_arm64.tar.gz --repo OWNER/sluice
+gh attestation verify sluice_0.1.0_darwin_arm64.tar.gz --repo Mark-Rayhshtat/sluice
 
 tar -xzf sluice_0.1.0_darwin_arm64.tar.gz sluice
 ```
@@ -70,7 +70,7 @@ xattr -d com.apple.quarantine ./sluice
 **Build from source** (Go 1.24 or later):
 
 ```bash
-git clone https://github.com/OWNER/sluice.git
+git clone https://github.com/Mark-Rayhshtat/sluice.git
 cd sluice/cli
 go build -o sluice .
 ```
@@ -82,7 +82,7 @@ You need AWS credentials in your terminal (`AWS_PROFILE`, SSO or environment var
 **Administrator**, once per account and region (details in the [administrator guide](docs/administrator-guide.md)):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/sluice/main/cli/sluice.example.yaml -o sluice.yaml
+curl -fsSL https://raw.githubusercontent.com/Mark-Rayhshtat/sluice/main/cli/sluice.example.yaml -o sluice.yaml
 # edit sluice.yaml: set init.network (VPC and subnets) and your allow list
 sluice iam-policy admin                  # the IAM policy you need to run init and destroy
 sluice init                              # find or create the AWS resources, asking before each one
