@@ -1,0 +1,29 @@
+# Local configuration: holds real account IDs, VPC and subnet IDs, ARNs.
+# Only the example file with placeholders is published.
+sluice.yaml
+sluice.yaml.bak
+sluice_*.yaml
+*.bak
+!sluice.example.yaml
+
+# Built binaries and release output
+/cli/sluice
+/dist/
+/agent/dist/
+
+# Go
+*.test
+*.out
+coverage.*
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Never commit credentials or state
+.env
+.env.*
+*.pem
+*.key
+.sluice/

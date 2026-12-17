@@ -1,0 +1,63 @@
+# Allow list for the local Sluice CLI. sluice up listens on 127.0.0.1:1080
+# as both an HTTP and a SOCKS5 proxy:
+#   export HTTPS_PROXY=http://127.0.0.1:1080
+# A destination that matches a rule here goes through the tunnel (the MicroVM
+# in your VPC). What happens to every other destination is set by "unlisted".
+allow:
+  # By host name: exact name or "*.suffix" (subdomains only), optional port.
+  - host: "*.gr7.us-east-1.eks.amazonaws.com"
+    port: 443
+
+  # By address range: every resolved address must be inside the CIDR.
+  - cidr: 10.20.0.0/16
+    port: 443
+
+# Destinations that match no rule above never enter the tunnel:
+#   direct (default) - connect them from this computer, as without a proxy
+#                      (AWS STS/SSO, registry.terraform.io, GitHub, ...);
+#   deny             - refuse them.
+# A name that resolves partly inside a cidr rule is always refused.
+unlisted: direct
+
+# Local TCP forward for tools that cannot use SOCKS (psql, Terraform's postgres
+# provider). listen must be loopback; target must match an allow rule above.
+forward:
+  - listen: 127.0.0.1:25432
+    target: db.example.internal:5432
+
+# What "sluice init" finds or creates (once per account and region; the
+# resources are shared by all users). It asks before each creation and then
+# writes the "session:" section below. Only network is required; every name
+# has a default. Credentials and region come from the terminal unless set here.
+# The customer still allows the security group into the EKS/RDS security groups.
+init:
+  # region: us-east-1
+  # profile: admin
+  network:
+    vpc_id: vpc-0123456789abcdef0
+    subnets:
+      - subnet-0123456789abcdef0
+      - subnet-0fedcba9876543210
+  # artifacts_bucket: s3-sluice-artifacts-<account>-<region>
+  # build_role: role-sluice-lambdavm-build
+  # execution_role: role-sluice-lambdavm-exec
+  # connector_operator_role: role-sluice-lambdavm-connector
+  # image: sluice-agent
+  # security_group: sgr-sluice-agent
+  # network_connector: nc-sluice-agent
+  # log_group: /aws/lambda-microvms/sluice-agent
+  # tags:                        # added to the default sluice tags
+  #   team: platform
+
+# What "sluice up" starts. Only region and image are required.
+session:
+  region: us-east-1
+  # profile: my-profile          # default: the standard AWS credential chain
+  image: arn:aws:lambda:us-east-1:111122223333:microvm-image:sluice-agent
+  # image_version: "1.0"         # default: latest active version
+  # execution_role: arn:aws:iam::111122223333:role/sluice-microvm-exec   # for CloudWatch logs
+  network_connectors:
+    - arn:aws:lambda:us-east-1:111122223333:network-connector:nc-00000000-0000-0000-0000-000000000000
+  max_duration: 30m              # hard end of the session, 1m..8h
+  idle_suspend: 5m               # idle time before AWS suspends the MicroVM
+  suspended_timeout: 10m         # suspended time before AWS terminates it

@@ -1,0 +1,66 @@
+# GoReleaser configuration for the sluice CLI.
+# Release: push a tag like v0.1.0 (see .github/workflows/release.yml).
+# Local check: goreleaser check && goreleaser build --snapshot --clean
+version: 2
+
+project_name: sluice
+
+builds:
+  - id: sluice
+    dir: cli
+    main: .
+    binary: sluice
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - id: sluice
+    formats:
+      - tar.gz
+    name_template: "sluice_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - src: cli/sluice.example.yaml
+        dst: sluice.example.yaml
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+# Keyless cosign signature of checksums.txt (GitHub OIDC identity, no keys).
+# Verifying checksums.txt verifies every archive listed in it.
+signs:
+  - id: checksums
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - --yes
+      - --bundle=${signature}
+      - ${artifact}
+    output: true
+
+# Only tags with a pre-release suffix such as v0.1.0-rc1 are marked as pre-releases;
+# a plain v0.1.0 is a normal release.
+release:
+  prerelease: auto
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
