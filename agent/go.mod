@@ -1,5 +1,5 @@
 module sluice/agent
 
-go 1.23.5
+go 1.26
 
-require github.com/coder/websocket v1.8.12
+require github.com/coder/websocket v1.8.16
