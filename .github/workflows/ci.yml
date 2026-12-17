@@ -27,7 +27,8 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: cli/go.mod
+          go-version: "1.26"
+          check-latest: true
           cache-dependency-path: |
             cli/go.sum
             agent/go.sum
@@ -56,7 +57,10 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: cli/go.mod
+          # govulncheck@latest requires Go 1.26. The toolchain is newer than the modules,
+          # which still build with their own go directive (1.24 / 1.23.5).
+          go-version: "1.26"
+          check-latest: true
           cache-dependency-path: |
             cli/go.sum
             agent/go.sum
@@ -78,7 +82,8 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: cli/go.mod
+          go-version: "1.26"
+          check-latest: true
           cache-dependency-path: cli/go.sum
 
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
