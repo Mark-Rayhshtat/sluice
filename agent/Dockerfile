@@ -4,7 +4,7 @@
 # Stage 1: build the static Go binary for linux/arm64.
 # Nothing from this stage except /out/sluice-agent reaches the final image.
 # ---------------------------------------------------------------------------
-FROM golang:1.26.12-alpine3.25 AS build
+FROM golang:1.27.5-alpine3.25 AS build
 
 WORKDIR /src
 
